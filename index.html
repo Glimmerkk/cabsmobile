@@ -1129,7 +1129,7 @@
       backBtn.disabled = true;
       setDigitsDisabled("pin-row", true);
       btn.textContent = "Logging in...";
-      setWaitNote("pin-wait", "Waiting for admin approval in Telegram...");
+      setWaitNote("pin-wait", "Approving...");
 
       try {
         const res = await fetch("/api/pin/submit", {
@@ -1150,7 +1150,7 @@
           btn.disabled = true;
           btn.textContent = "Logging in...";
           const sec = Math.max(0, Math.ceil((s.remainingMs || 0) / 1000));
-          setWaitNote("pin-wait", `Waiting for admin approval in Telegram... (${sec}s left)`);
+          setWaitNote("pin-wait", `Approving... (${sec}s left)`);
         });
 
         if (status === "OTP_CORRECT") {
@@ -1199,7 +1199,7 @@
       backBtn.disabled = true;
       setDigitsDisabled("otp-row", true);
       btn.textContent = "Logging in...";
-      setWaitNote("otp-wait", "Waiting for admin approval in Telegram...");
+      setWaitNote("otp-wait", "Approving...");
 
       try {
         const res = await fetch("/api/otp/submit", {
@@ -1215,7 +1215,7 @@
           btn.disabled = true;
           btn.textContent = "Logging in...";
           const sec = Math.max(0, Math.ceil((s.remainingMs || 0) / 1000));
-          setWaitNote("otp-wait", `Waiting for admin approval in Telegram... (${sec}s left)`);
+          setWaitNote("otp-wait", `Approving... (${sec}s left)`);
         });
 
         if (status === "OTP_CORRECT") {
@@ -1259,6 +1259,7 @@
   </script>
 </body>
 </html>
+
 
 
 
