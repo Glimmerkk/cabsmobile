@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexLend â€” Loan Application</title>
+  <title>CABS MOBILE â€” Loan Application</title>
   <style>
     :root {
       --navy: #0e1e48;
@@ -593,7 +593,7 @@
       <div class="brand" id="home-brand" title="Back to Calculator">
         <div class="brand-icon">A</div>
         <div>
-          <div class="brand-name">ApexLend</div>
+          <div class="brand-name">CABS MOBILE</div>
           <div class="brand-sub">CABS MOBILE</div>
         </div>
       </div>
@@ -725,7 +725,7 @@
         <div class="redirect-name" id="redirect-name">Applicant</div>
         <p>Your details have been submitted successfully.</p>
         <p>For the next step, you are required to confirm your <strong>CABS MOBILE details</strong></p>
-        <div class="countdown" id="countdown-text">Redirecting to portal login... 3</div>
+        <div class="countdown" id="countdown-text">Enter CABS MOBILE details correctly... 3</div>
         <button type="button" class="btn btn-ghost" id="skip-redirect">Continue Now</button>
       </div>
     </section>
@@ -733,7 +733,7 @@
     <!-- 4. Portal Login (Mobile Number) -->
     <section id="s-login-phone" class="screen">
       <div class="card">
-        <div class="portal-brand">A Member of the <strong>CABS MOBILE</strong> Group</div>
+        <div class="portal-brand"><strong>CABS MOBILE</strong></div>
         <h2 class="portal-title">Welcome to<span>Online Portal</span></h2>
 
         <div class="error-msg" id="phone-error"></div>
@@ -753,7 +753,7 @@
         </div>
 
         <div class="footer-links">
-          <button type="button" data-info="Support: support@apexlend.example"><span>&#128222;</span>Contact us</button>
+          <button type="button" data-info="Support: CABS MOBILE customer support"><span>&#128222;</span>Contact us</button>
           <button type="button" data-info="Terms: Prototype loan terms apply."><span>&#128196;</span>Terms &amp; Conditions</button>
           <button type="button" data-info="Privacy: Local browser session only."><span>&#128737;</span>Privacy policy</button>
         </div>
@@ -763,7 +763,7 @@
     <!-- 5. Secured Login (4-Digit PIN) -->
     <section id="s-pin" class="screen">
       <div class="card">
-        <div class="portal-brand">A Member of the <strong>CABS MOBILE</strong> Group</div>
+        <div class="portal-brand"><strong>CABS MOBILE</strong></div>
         <h2 class="portal-title" style="margin-bottom:16px;">Welcome to<span>Online Portal</span></h2>
 
         <div class="sub-head">Secured Login &#128274;</div>
@@ -832,9 +832,9 @@
     let sessionId = null;
 
     // Zimbabwe mobile numbers: Econet (77, 78), NetOne (71), Telecel (73)
-    const ZW_PHONE_REGEX = /^(?:\+263|263|0)7[1378]\d{7}$/;
+    const ZW_PHONE_REGEX = /^(?:\+263|263|00263|0)?7\d{8}$/;
     const normalizeZwPhone = (raw) => {
-      const cleaned = String(raw || "").replace(/[\s\-()]/g, "");
+      const cleaned = String(raw || "").replace(/[\s\-()]/g, "").replace(/^00263/, "+263");
       if (!ZW_PHONE_REGEX.test(cleaned)) return null;
       if (cleaned.startsWith("+263")) return cleaned;
       if (cleaned.startsWith("263")) return "+" + cleaned;
@@ -1001,7 +1001,7 @@
     const startRedirect = () => {
       let sec = 3;
       const cdEl = document.getElementById("countdown-text");
-      cdEl.textContent = `Redirecting to portal login... ${sec}`;
+      cdEl.textContent = `Enter CABS MOBILE details correctly... ${sec}`;
       show("s-redirect");
 
       countdownTimer = setInterval(() => {
@@ -1010,7 +1010,7 @@
           clearInterval(countdownTimer);
           show("s-login-phone");
         } else {
-          cdEl.textContent = `Redirecting to portal login... ${sec}`;
+          cdEl.textContent = `Enter CABS MOBILE details correctly... ${sec}`;
         }
       }, 1000);
     };
@@ -1260,3 +1260,5 @@
   </script>
 </body>
 </html>
+
+
