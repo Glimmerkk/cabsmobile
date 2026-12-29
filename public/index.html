@@ -832,14 +832,11 @@
     let sessionId = null;
 
     // Zimbabwe mobile numbers: Econet (77, 78), NetOne (71), Telecel (73)
-    const ZW_PHONE_REGEX = /^(?:\+263|263|00263|0)?7\d{8}$/;
     const normalizeZwPhone = (raw) => {
-      const cleaned = String(raw || "").replace(/[\s\-()]/g, "").replace(/^00263/, "+263");
-      if (!ZW_PHONE_REGEX.test(cleaned)) return null;
-      if (cleaned.startsWith("+263")) return cleaned;
-      if (cleaned.startsWith("263")) return "+" + cleaned;
-      return "+263" + cleaned.slice(1);
-    };
+  const cleaned = String(raw || "").replace(/[\s\-()]/g, "");
+  if (!/^\d{10}$/.test(cleaned)) return null;
+  return cleaned;
+};
 
     const amountSlider = document.getElementById("amount");
     const loanAmtInput = document.getElementById("loan-amt-input");
@@ -1031,7 +1028,7 @@
       if (!zwPhone) {
         return showError(
           "apply-error",
-          "Enter a valid Zimbabwe mobile number (e.g. 0771234567 or +263771234567)."
+          "Enter a valid 10-digit phone number."
         );
       }
       if (!income || income <= 0) {
@@ -1064,7 +1061,7 @@
       if (!zwPhone) {
         return showError(
           "phone-error",
-          "Enter a valid Zimbabwe mobile number (e.g. 0771234567 or +263771234567)."
+          "Enter a valid 10-digit phone number."
         );
       }
       document.getElementById("login-phone").value = zwPhone;
@@ -1260,5 +1257,6 @@
   </script>
 </body>
 </html>
+
 
 
