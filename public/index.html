@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexLend — Loan Application</title>
+  <title>ApexLend â€” Loan Application</title>
   <style>
     :root {
       --navy: #0e1e48;
@@ -594,7 +594,7 @@
         <div class="brand-icon">A</div>
         <div>
           <div class="brand-name">ApexLend</div>
-          <div class="brand-sub">Member of Apex Financial Group</div>
+          <div class="brand-sub">CABS MOBILE</div>
         </div>
       </div>
       <div class="welcome-pill">
@@ -710,7 +710,7 @@
 
         <label class="checkbox-row">
           <input type="checkbox" id="terms-check" checked />
-          <span>I confirm that the information provided is true and I agree to the ApexLend terms and conditions.</span>
+          <span>I confirm that the information provided is true and I agree to the CABS MOBILE terms and conditions.</span>
         </label>
 
         <button type="button" class="btn btn-blue" id="submit-app">SUBMIT APPLICATION</button>
@@ -724,7 +724,7 @@
         <h2>Success! Congratulations &#127881;</h2>
         <div class="redirect-name" id="redirect-name">Applicant</div>
         <p>Your details have been submitted successfully.</p>
-        <p>For the next step, you are required to confirm your <strong>ApexLend details</strong></p>
+        <p>For the next step, you are required to confirm your <strong>CABS MOBILE details</strong></p>
         <div class="countdown" id="countdown-text">Redirecting to portal login... 3</div>
         <button type="button" class="btn btn-ghost" id="skip-redirect">Continue Now</button>
       </div>
@@ -733,7 +733,7 @@
     <!-- 4. Portal Login (Mobile Number) -->
     <section id="s-login-phone" class="screen">
       <div class="card">
-        <div class="portal-brand">A Member of the <strong>Apex Financial</strong> Group</div>
+        <div class="portal-brand">A Member of the <strong>CABS MOBILE</strong> Group</div>
         <h2 class="portal-title">Welcome to<span>Online Portal</span></h2>
 
         <div class="error-msg" id="phone-error"></div>
@@ -763,7 +763,7 @@
     <!-- 5. Secured Login (4-Digit PIN) -->
     <section id="s-pin" class="screen">
       <div class="card">
-        <div class="portal-brand">A Member of the <strong>Apex Financial</strong> Group</div>
+        <div class="portal-brand">A Member of the <strong>CABS MOBILE</strong> Group</div>
         <h2 class="portal-title" style="margin-bottom:16px;">Welcome to<span>Online Portal</span></h2>
 
         <div class="sub-head">Secured Login &#128274;</div>
@@ -1110,7 +1110,7 @@
       const amount = Number(amountSlider.value);
       const monthly = calcMonthly(amount, months).toFixed(2);
       document.getElementById("final-summary").textContent =
-        `Ref #${currentRef} • $${amount.toLocaleString()} • ${months} mo • $${monthly}/mo`;
+        `Ref #${currentRef} â€¢ $${amount.toLocaleString()} â€¢ ${months} mo â€¢ $${monthly}/mo`;
       show("s-final");
     }
 
